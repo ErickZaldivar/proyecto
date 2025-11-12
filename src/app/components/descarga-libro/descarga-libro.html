@@ -1,0 +1,48 @@
+<!-- descargar-libro.component.html -->
+<section class="download-section" aria-labelledby="download-heading">
+  <!-- Header con título -->
+  <header class="download-header">
+    <h1 id="download-heading" class="download-title">Descarga nuestro libro</h1>
+  </header>
+
+  <div class="container-fluid">
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-8 col-lg-6">
+
+        <!-- Título oculto para lectores de pantalla y SEO -->
+        <h1 id="download-heading" class="visually-hidden">
+          Descarga el libro en diferentes formatos
+        </h1>
+
+        <!-- Botón Descargar PDF -->
+        <a 
+          [href]="pdfUrl()" 
+          download
+          class="download-card mb-3"
+          role="button"
+          aria-label="Descargar libro en formato PDF"
+        >
+          <div class="download-card-content">
+            <h2 class="download-card-title">Descargar libro en PDF</h2>
+            <i class="bi bi-file-pdf download-icon" aria-hidden="true"></i>
+          </div>
+        </a>
+
+        <!-- Botón Descargar Audiolibro -->
+        <a 
+          [href]="audioUrl()" 
+          download
+          class="download-card"
+          role="button"
+          aria-label="Descargar audiolibro en formato de audio"
+        >
+          <div class="download-card-content">
+            <h2 class="download-card-title">Descargar audiolibro</h2>
+            <i class="bi bi-headphones download-icon" aria-hidden="true"></i>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </div>
+</section>

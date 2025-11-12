@@ -1,0 +1,48 @@
+<!-- servicio-social.component.html -->
+<section class="social-service-section" aria-labelledby="social-service-heading">
+  <div class="container-fluid">
+    
+    <!-- Header con título y menú hamburguesa -->
+    <header class="social-service-header">
+      <h1 id="social-service-heading" class="social-service-title">Servicio Social</h1>
+    </header>
+
+    <!-- Contenedor de información -->
+    <div class="row justify-content-center mt-4">
+      <div class="col-12 col-md-10 col-lg-8">
+        
+        <div class="info-card">
+          <!-- Título de la tarjeta -->
+          <h2 class="info-card-title">Información</h2>
+          
+          <!-- Contenido de la información -->
+          <p class="info-card-text">
+            {{ informacionTexto() }}
+          </p>
+          
+          <!-- Botón de contacto -->
+          <a 
+            [routerLink]="'/contactanos'" 
+            class="contact-button"
+            role="button"
+            aria-label="Ir a la página de contacto"
+          >
+            Contáctanos
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Texto oculto para SEO -->
+    <div class="visually-hidden">
+      <h2>Información sobre el servicio social</h2>
+      <p>
+        Esta sección proporciona información detallada sobre el servicio social disponible 
+        para estudiantes de nivel medio o superior. Incluye detalles sobre prácticas profesionales, 
+        eliminación de barreras sociales y opciones de contacto.
+      </p>
+    </div>
+
+  </div>
+</section>

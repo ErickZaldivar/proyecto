@@ -1,0 +1,56 @@
+<section class="inclusive-business-section" aria-labelledby="inclusive-business-heading">
+  <div class="container-fluid">
+
+    <header class="inclusive-business-header">
+      <h1 id="inclusive-business-heading" class="inclusive-business-title">Negocios Incluyentes</h1>
+    </header>
+
+    <div class="row justify-content-center mt-4">
+      <div class="col-12 col-md-10 col-lg-8">
+
+        <!-- Párrafos fuera del recuadro azul -->
+        <div class="page-paragraph">
+          <p class="page-text">{{ primerTexto() }}</p>
+        </div>
+
+        <div class="page-paragraph">
+          <p class="page-text">{{ segundoTexto() }}</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Tarjeta azul flotante (fija, inferior y centrada) -->
+    <div
+      class="info-card-floating"
+      role="dialog"
+      aria-label="Información sobre cursos incluyentes"
+      [class.show]="mostrarCuadro"
+      [class.hide]="ocultandoCuadro"
+      [attr.aria-hidden]="!mostrarCuadro"
+    >
+      <button
+        class="close-button"
+        aria-label="Cerrar"
+        (click)="cerrarCuadro()"
+        type="button"
+      >
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+      </button>
+
+      <div class="card-content">
+        <p class="card-text">{{ tercerTexto() }}</p>
+
+        <a
+          [routerLink]="'/contactanos'"
+          class="contact-button"
+          role="button"
+          aria-label="Contactar para más información sobre negocios incluyentes"
+        >
+          Contactar
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>

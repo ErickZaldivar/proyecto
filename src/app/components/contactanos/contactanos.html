@@ -1,0 +1,89 @@
+<!-- contactanos.component.html -->
+<section class="contact-section" aria-labelledby="contact-heading">
+  <div class="container-fluid">
+    
+    <!-- Header con título y menú hamburguesa -->
+    <header class="contact-header">
+      <h1 id="contact-heading" class="contact-title">Contáctanos</h1>
+    </header>
+
+    <!-- Contenedor de tarjetas de contacto -->
+    <div class="row justify-content-center mt-4">
+      <div class="col-12 col-md-10 col-lg-8">
+        
+        <div class="contact-cards-container">
+          
+          <!-- Tarjeta Facebook -->
+          <a 
+            [href]="facebookUrl()" 
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-card"
+            [attr.aria-label]="'Visitar nuestra página de Facebook: ' + facebookHandle()"
+          >
+            <div class="contact-card-content">
+              <span class="contact-text">{{ facebookHandle() }}</span>
+              <div class="contact-icon-wrapper facebook-icon">
+                <i class="bi bi-facebook" aria-hidden="true"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- Tarjeta Instagram -->
+          <a 
+            [href]="instagramUrl()" 
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-card"
+            [attr.aria-label]="'Visitar nuestro perfil de Instagram: ' + instagramHandle()"
+          >
+            <div class="contact-card-content">
+              <span class="contact-text">{{ instagramHandle() }}</span>
+              <div class="contact-icon-wrapper instagram-icon">
+                <i class="bi bi-instagram" aria-hidden="true"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- Tarjeta Teléfono -->
+          <a 
+            [href]="'tel:' + phoneNumber()" 
+            class="contact-card"
+            [attr.aria-label]="'Llamar al número de teléfono: ' + phoneNumberFormatted()"
+          >
+            <div class="contact-card-content">
+              <span class="contact-text">{{ phoneNumberFormatted() }}</span>
+              <div class="contact-icon-wrapper phone-icon">
+                <i class="bi bi-telephone-fill" aria-hidden="true"></i>
+              </div>
+            </div>
+          </a>
+
+          <!-- Tarjeta Email -->
+          <a 
+            [href]="'mailto:' + email()" 
+            class="contact-card"
+            [attr.aria-label]="'Enviar correo electrónico a: ' + email()"
+          >
+            <div class="contact-card-content">
+              <span class="contact-text">{{ email() }}</span>
+              <div class="contact-icon-wrapper email-icon">
+                <i class="bi bi-envelope-fill" aria-hidden="true"></i>
+              </div>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Texto oculto para SEO -->
+    <div class="visually-hidden">
+      <h2>Información de contacto</h2>
+      <p>Puedes contactarnos a través de nuestras redes sociales Facebook e Instagram, 
+         llamarnos al teléfono {{ phoneNumberFormatted() }}, 
+         o enviarnos un correo electrónico a {{ email() }}.</p>
+    </div>
+
+  </div>
+</section>

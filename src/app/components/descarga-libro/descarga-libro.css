@@ -1,0 +1,203 @@
+/* descargar-libro.component.css */
+
+/* Mobile First - Estilos base para móviles */
+.download-section {
+  min-height: 100vh;
+  background-color: #f8f9fa;
+  padding-bottom: 2rem;
+}
+
+/* Header */
+.download-header {
+  background-color: #1a237e;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem; /* separación con el contenido inferior */
+}
+
+
+.download-title {
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.2;
+}
+
+/* Tarjetas de descarga */
+
+.download-card {
+  display: block;
+  background-color: #1a237e;
+  border-radius: 1rem;
+  padding: 2rem 1.5rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  border: 3px solid transparent;
+}
+
+.download-card:hover,
+.download-card:focus {
+  background-color: #0d47a1;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
+  border-color: #ffffff;
+  outline: none;
+}
+
+.download-card:active {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+}
+
+.download-card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.download-card-title {
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-align: center;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.download-icon {
+  font-size: 3rem;
+  color: #ff6b35;
+  transition: transform 0.3s ease;
+}
+
+.download-card:hover .download-icon,
+.download-card:focus .download-icon {
+  transform: scale(1.1);
+  color: #ff8555;
+}
+
+/* Espaciado entre tarjetas */
+.mb-3 {
+  margin-bottom: 1.5rem;
+}
+
+/* Clase de Bootstrap para accesibilidad */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Tablet - sm y md (≥576px) */
+@media (min-width: 576px) {
+  .download-title {
+    font-size: 1.75rem;
+  }
+
+  .download-card {
+    padding: 2.5rem 2rem;
+  }
+
+  .download-card-title {
+    font-size: 1.5rem;
+  }
+
+  .download-icon {
+    font-size: 4rem;
+  }
+
+  .mb-3 {
+    margin-bottom: 2rem;
+  }
+}
+
+/* Desktop - lg y superior (≥992px) */
+@media (min-width: 992px) {
+  .download-header {
+    padding: 1.25rem 2rem;
+  }
+
+  .download-title {
+    font-size: 2rem;
+  }
+
+  .download-card {
+    padding: 3rem 2.5rem;
+  }
+
+  .download-card-title {
+    font-size: 1.75rem;
+  }
+
+  .download-icon {
+    font-size: 5rem;
+  }
+
+  .mb-3 {
+    margin-bottom: 2.5rem;
+  }
+}
+
+/* Estados de accesibilidad para usuarios de teclado */
+.download-card:focus-visible {
+  outline: 3px solid #ff6b35;
+  outline-offset: 4px;
+}
+
+/* Ajustes para modo alto contraste */
+@media (prefers-contrast: high) {
+  .download-card {
+    border: 2px solid #ffffff;
+  }
+
+  .download-icon {
+    color: #ffaa00;
+  }
+}
+
+/* Reducir animaciones para usuarios que lo prefieran */
+@media (prefers-reduced-motion: reduce) {
+  .download-card,
+  .download-icon,
+  .menu-toggle {
+    transition: none;
+  }
+
+  .download-card:hover,
+  .download-card:focus {
+    transform: none;
+  }
+
+  .menu-toggle:hover,
+  .menu-toggle:focus {
+    transform: none;
+  }
+}
+
+/* Ajustes para pantallas muy pequeñas */
+@media (max-width: 375px) {
+  .download-title {
+    font-size: 1.25rem;
+  }
+
+  .download-card-title {
+    font-size: 1rem;
+  }
+
+  .download-icon {
+    font-size: 2.5rem;
+  }
+}

@@ -1,0 +1,30 @@
+<!-- home-lpage.component.html -->
+<section class="home-section" aria-labelledby="home-heading">
+  <!-- Header con título -->
+  <header class="home-header">
+    <h1 id="home-heading" class="home-title">Bienvenido a Si Se Puede A.C.</h1>
+  </header>
+
+  <div class="container-fluid">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6 text-center">
+      <div class="image-container mb-4">
+        <img 
+          [src]="currentImage" 
+          (load)="onImageLoad($event)"
+          alt="Carrusel de fotoa de Si Se Puede A.C"
+          class="img-fluid rounded shadow"
+        />
+      </div>
+
+      <p>
+        En Si Se Puede impulsamos la participación ciudadana y la incidencia en la agenda pública para construir un Durango más justo e inclusivo. Trabajamos en causas que nos unen: inclusión de personas con discapacidad, salud mental, juventudes, equidad de género y medio ambiente.
+        Fomentamos la participación activa mediante parlamentos, cursos de formación ciudadana, promoción de reformas legales que garanticen la dignidad de todas las personas, publicaciones y carreras de convivencia.
+        Contamos con presencia en todo el estado y apoyamos a nuestras y nuestros asociados con consultas médicas, atención especializada, acceso a medicamentos, descuentos en ópticas y oportunidades educativas.
+        Nuestras puertas están abiertas en Cerrada Gabino #718, Zona Centro.
+        Porque en Si Se Puede, #TusCausasSonMisCausas 
+      </p>
+    </div>
+  </div>
+</div>
+</section>

@@ -19,10 +19,13 @@
               {
                 "glob": "**/*",
                 "input": "public"
-              }
+              },
+              "src/assets"
             ],
             "styles": [
               "src/styles.css"
+            ],
+            "scripts": [
             ]
           },
           "configurations": {
@@ -81,5 +84,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "647a071b-ddd0-4f56-a90d-4b13ce364af5"
   }
 }
