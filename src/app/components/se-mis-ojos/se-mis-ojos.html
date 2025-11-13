@@ -1,1 +1,45 @@
-<p>se-mis-ojos works!</p>
+<!-- se-mis-ojos.component.html -->
+<section class="se-mis-ojos-section" aria-labelledby="se-mis-ojos-heading">
+  <div class="container-fluid">
+    
+    <!-- Header con título y menú hamburguesa -->
+    <header class="se-mis-ojos-header">
+      <h1 id="se-mis-ojos-heading" class="se-mis-ojos-title">Se Mis Ojos</h1>
+    </header>
+
+    <!-- Contenedor principal de información -->
+    <div class="row justify-content-center mt-4">
+      <div class="col-12 col-md-10 col-lg-8">
+        
+        <!-- Tarjeta azul con información y botón -->
+        <div class="info-card">
+          
+          <!-- Texto informativo -->
+          <p class="info-text">{{ textoInformativo() }}</p>
+          
+          <!-- Botón de registro -->
+          <a 
+            [routerLink]="['/registro-se-mis-ojos']"
+            class="register-button"
+            role="button"
+            aria-label="Ir a la página de registro como voluntario"
+          >
+            Registrarme como voluntario
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Texto oculto para SEO -->
+    <div class="visually-hidden">
+      <h2>Programa Se Mis Ojos</h2>
+      <p>
+        Se Mis Ojos es un programa que permite a personas con discapacidad visual 
+        solicitar ayuda de voluntarios a través de videollamadas. Los voluntarios 
+        pueden registrarse para acompañar a personas con discapacidad en sus pendientes.
+      </p>
+    </div>
+
+  </div>
+</section>

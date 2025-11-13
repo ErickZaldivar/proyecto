@@ -1,0 +1,205 @@
+/* mensaje-exito.component.css */
+
+/* Overlay de fondo */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 1rem;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Contenedor del modal */
+.modal-container {
+  background-color: #ffffff;
+  border-radius: 1.5rem;
+  padding: 2rem 1.5rem;
+  max-width: 400px;
+  width: 100%;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  text-align: center;
+  animation: slideIn 0.3s ease-in-out;
+}
+
+/* Wrapper del icono */
+.success-icon-wrapper {
+  margin-bottom: 1.5rem;
+}
+
+/* Icono de éxito */
+.success-icon {
+  font-size: 4rem;
+  color: #10b981;
+  animation: scaleIn 0.5s ease-in-out;
+}
+
+/* Título del modal */
+.modal-title {
+  color: #1a237e;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 1rem 0;
+  line-height: 1.3;
+}
+
+/* Mensaje del modal */
+.modal-message {
+  color: #4b5563;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0 0 2rem 0;
+}
+
+/* Botón de acción */
+.modal-button {
+  width: 100%;
+  padding: 0.875rem 2rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #1a237e;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.modal-button:hover,
+.modal-button:focus {
+  background-color: #0d47a1;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+  outline: none;
+}
+
+.modal-button:focus-visible {
+  outline: 3px solid #ff6b35;
+  outline-offset: 3px;
+}
+
+.modal-button:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Tablet y superior */
+@media (min-width: 576px) {
+  .modal-container {
+    padding: 2.5rem 2rem;
+    max-width: 450px;
+  }
+
+  .success-icon {
+    font-size: 5rem;
+  }
+
+  .modal-title {
+    font-size: 1.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .modal-message {
+    font-size: 1.125rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .modal-button {
+    font-size: 1.25rem;
+    padding: 1rem 2.5rem;
+  }
+}
+
+/* Desktop */
+@media (min-width: 992px) {
+  .modal-container {
+    padding: 3rem 2.5rem;
+    max-width: 500px;
+  }
+
+  .success-icon {
+    font-size: 6rem;
+  }
+
+  .modal-title {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .modal-message {
+    font-size: 1.25rem;
+    margin-bottom: 3rem;
+  }
+
+  .modal-button {
+    font-size: 1.375rem;
+    padding: 1.125rem 3rem;
+  }
+}
+
+/* Reducir animaciones para usuarios que lo prefieran */
+@media (prefers-reduced-motion: reduce) {
+  .modal-overlay,
+  .modal-container,
+  .success-icon,
+  .modal-button {
+    animation: none;
+  }
+
+  .modal-button:hover {
+    transform: none;
+  }
+}
+
+/* Alto contraste */
+@media (prefers-contrast: high) {
+  .modal-container {
+    border: 3px solid #1a237e;
+  }
+
+  .success-icon {
+    filter: contrast(1.5);
+  }
+}
