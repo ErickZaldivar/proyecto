@@ -43,6 +43,14 @@ export const routes: Routes = [
     loadComponent: () => import('./components/descarga-libro/descarga-libro').then(m => m.DescargaLibro)
   },
   {
+    path: 'registro-se-mis-ojos',
+    loadComponent: () => import('./components/registro-se-mis-ojos/registro-se-mis-ojos').then(m => m.RegistroSeMisOjos)
+  },
+  {
+    path: 'mensaje-exito',
+    loadComponent: () => import('./components/mensaje-exito/mensaje-exito').then(m => m.MensajeExito)
+  },
+  {
     path: '**',
     redirectTo: 'home'
   }

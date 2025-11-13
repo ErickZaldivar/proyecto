@@ -1,0 +1,74 @@
+<section class="registro-section" aria-labelledby="registro-heading">
+  <div class="container-fluid">
+    
+    <header class="registro-header">
+      <h1 id="registro-heading" class="registro-title">Se Mis Ojos</h1>
+    </header>
+
+    <div class="row justify-content-center mt-4">
+      <div class="col-12 col-md-10 col-lg-8">
+        <div class="registro-card">
+          
+          <h2 class="registro-subtitle">Registrarme como voluntario</h2>
+          
+          <form (ngSubmit)="onSubmit()" #registroForm="ngForm" class="volunteer-form">
+            
+            <div class="form-group">
+              <input type="text" name="nombre" [(ngModel)]="formulario.nombre" required class="form-control" placeholder="Nombre" />
+            </div>
+
+            <div class="form-group">
+              <input type="text" name="apellidoPaterno" [(ngModel)]="formulario.apellidoPaterno" required class="form-control" placeholder="Apellido Paterno" />
+            </div>
+
+            <div class="form-group">
+              <input type="text" name="apellidoMaternal" [(ngModel)]="formulario.apellidoMaterno" required class="form-control" placeholder="Apellido Materno" />
+            </div>
+
+            <div class="form-group">
+              <input 
+                type="number" 
+                name="edad" 
+                [(ngModel)]="formulario.edad"
+                required 
+                min="18" 
+                max="100" 
+                class="form-control" 
+                placeholder="Edad"
+                (ngModelChange)="0"
+              />
+            </div>
+
+            <div class="form-group">
+              <input type="email" name="email" [(ngModel)]="formulario.email" required class="form-control" placeholder="Correo electrónico" />
+            </div>
+
+            <div class="form-group">
+              <input type="tel" name="telefono" [(ngModel)]="formulario.telefono" required pattern="[0-9]{10}" class="form-control" placeholder="618 000 0000" />
+            </div>
+
+            <div class="form-group">
+              <button type="button" class="upload-photo-button" (click)="subirFoto()">
+                <i class="bi bi-person-circle"></i>
+                <span>Subir foto de tu rostro</span>
+              </button>
+
+              <input type="file" #fileInput accept="image/*" (change)="onFileSelected($event)" style="display: none;">
+              
+              <p *ngIf="nombreArchivo()" class="file-name">{{ nombreArchivo() }}</p>
+            </div>
+
+            <button type="submit" class="btn-registrarme" [disabled]="enviando()">
+              {{ enviando() ? 'Registrando...' : 'Registrarme' }}
+            </button>
+
+          </form>
+
+        </div>
+      </div>
+    </div>
+
+    <app-mensaje-exito #modalExito></app-mensaje-exito>
+
+  </div>
+</section>
