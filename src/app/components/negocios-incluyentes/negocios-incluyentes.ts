@@ -12,11 +12,19 @@ import { RouterLink } from '@angular/router';
 export class NegociosIncluyentes implements OnInit {
 
   primerTexto = signal<string>(
-    'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.'
+    '¿Te gustaría que tu empresa fuera incluyente? En Si Se Puede estamos convencidos de que la inclusión verdadera se alcanza cuando todas las personas y sectores de la sociedad avanzamos en la misma dirección.'
   );
 
   segundoTexto = signal<string>(
-    'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.'
+    'Te acompañamos en ese camino. Ofrecemos capacitaciones personalizadas para todo tipo de empresas, ayudándote a convertir tu negocio en un espacio accesible, respetuoso y digno para las personas con discapacidad. Con pequeños ajustes y una adecuada orientación, podrás abrir tus puertas a un mercado que muchas veces ha sido olvidado, fortaleciendo así tu compromiso social y ampliando tus oportunidades.'
+  );
+
+  cuartotexto = signal<String>(
+    'Nuestras capacitaciones también están enfocadas en la inclusión laboral. Te orientamos para que puedas ofrecer vacantes accesibles y preparar a tu equipo para una interacción adecuada, fomentando un entorno laboral diverso y empático. Además, brindamos acompañamiento continuo para la adaptación del entorno y el desarrollo de habilidades que fortalezcan la independencia de las personas con discapacidad.'
+  );
+
+  quintotexto = signal<String>(
+    'Si tú también estás decidido a fomentar la inclusión, ¡escríbenos y logremos juntos un cambio real!'
   );
 
   tercerTexto = signal<string>(
