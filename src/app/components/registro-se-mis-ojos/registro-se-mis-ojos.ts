@@ -1,8 +1,9 @@
-import { Component, signal, OnInit, ViewChild, ElementRef } from '@angular/core';
+import { Component, signal, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { MensajeExito } from '../mensaje-exito/mensaje-exito';
+import { VoluntuarioService } from '../../services/voluntuario';
 
 @Component({
   selector: 'app-registro-se-mis-ojos',
@@ -12,12 +13,10 @@ import { MensajeExito } from '../mensaje-exito/mensaje-exito';
   styleUrls: ['./registro-se-mis-ojos.css'],
 })
 export class RegistroSeMisOjos implements OnInit {
-  
-  @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
+
   @ViewChild('modalExito') modalExito!: MensajeExito;
 
   enviando = signal(false);
-  nombreArchivo = signal('');
 
   formulario = {
     nombre: '',
@@ -26,35 +25,38 @@ export class RegistroSeMisOjos implements OnInit {
     edad: '' as any,
     email: '',
     telefono: '',
-    foto: null as File | null
   };
 
-  constructor(private router: Router) {}
+  constructor(
+    private router: Router,
+    private voluntuarioService: VoluntuarioService
+  ) {}
 
   ngOnInit(): void {}
 
-  subirFoto(): void {
-    this.fileInput.nativeElement.click();
-  }
-
-  onFileSelected(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    if (input.files && input.files.length > 0) {
-      const file = input.files[0];
-      this.formulario.foto = file;
-      this.nombreArchivo.set(file.name);
-    }
-  }
-
-  onSubmit(): void {
+  async onSubmit(): Promise<void> {
     if (!this.validarFormulario()) return;
 
     this.enviando.set(true);
 
-    setTimeout(() => {
+    try {
+      await this.voluntuarioService.crearVoluntuario({
+        nombre: this.formulario.nombre,
+        apellidoPaterno: this.formulario.apellidoPaterno,
+        apellidoMaterno: this.formulario.apellidoMaterno,
+        edad: Number(this.formulario.edad),
+        email: this.formulario.email,
+        telefono: Number(this.formulario.telefono),
+      });
+
       this.enviando.set(false);
       this.mostrarMensajeExito();
-    }, 1500);
+
+    } catch (e) {
+      this.enviando.set(false);
+      console.error('Error al registrar:', e);
+      alert('Error al registrar. Por favor, intenta nuevamente.');
+    }
   }
 
   private mostrarMensajeExito(): void {
@@ -76,7 +78,7 @@ export class RegistroSeMisOjos implements OnInit {
     const edad = Number(this.formulario.edad);
     if (!edad || edad < 18 || edad > 100) return this.alerta('Edad no válida (18-100)');
 
-    if (!this.validarEmail(this.formulario.email)) return this.alerta('Correo no válido');
+    if (!this.validarEmail(this.formulario.email)) return this.alerta('Correo electrónico no válido');
     if (!this.validarTelefono(this.formulario.telefono)) return this.alerta('Teléfono de 10 dígitos');
 
     return true;
@@ -102,9 +104,7 @@ export class RegistroSeMisOjos implements OnInit {
       apellidoMaterno: '',
       edad: '',
       email: '',
-      telefono: '',
-      foto: null
+      telefono: ''
     };
-    this.nombreArchivo.set('');
   }
 }
