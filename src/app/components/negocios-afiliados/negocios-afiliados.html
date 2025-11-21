@@ -1,1 +1,82 @@
-<p>negocios-afiliados works!</p>
+<section class="convenios-admin-section" aria-labelledby="medicamentos-admin-heading">
+  <div class="container-fluid">
+    
+    <!-- Header con título y menú hamburguesa -->
+    <header class="convenios-admin-header">
+      <h1 id="convenios-admin-heading" class="convenios-admin-title">Convenios</h1>
+    </header>
+
+    <!-- Contenedor principal -->
+    <div class="row justify-content-center mt-4">
+      <div class="col-12 col-md-10 col-lg-8">
+        
+        <!-- Barra de búsqueda -->
+        <div class="search-container">
+          <div class="search-input-wrapper">
+            <i class="bi bi-search search-icon" aria-hidden="true"></i>
+            <input 
+              type="text" 
+              class="search-input"
+              placeholder="Buscar convenio"
+              [(ngModel)]="terminoBusqueda"
+              (input)="filtrarConvenios()"
+              aria-label="Buscar convenios por nombre"
+            />
+          </div>
+        </div>
+
+        <!-- Lista de medicamentos -->
+        <div class="convenios-lista">
+          
+          @if (cargando()) {
+            <!-- Estado de carga -->
+            <div class="loading-state">
+              <div class="spinner"></div>
+              <p>Cargando convenios...</p>
+            </div>
+          }
+
+          @else if (conveniosFiltrados().length === 0 && terminoBusqueda.length > 0) {
+            <!-- No hay resultados de búsqueda -->
+            <div class="empty-state">
+              <i class="bi bi-search" aria-hidden="true"></i>
+              <p>No se encontraron convenios con "{{ terminoBusqueda }}"</p>
+            </div>
+          }
+
+          @else if (conveniosFiltrados().length === 0) {
+            <!-- No hay medicamentos -->
+            <div class="empty-state">
+              <i class="bi bi-inbox" aria-hidden="true"></i>
+              <p>No hay convenios disponibles</p>
+            </div>
+          }
+
+          @else {
+            <!-- Lista de medicamentos -->
+            @for (convenio of conveniosFiltrados(); track convenio.id) {
+              <div class="convenio-item">
+                <div class="convenio-info">
+                  <h3 class="convenio-nombre">{{ convenio.nombre }}</h3>
+                  <p class="convenio-direccion">{{ convenio.direccion || 'Sin direccion' }}</p>
+                </div>
+              </div>
+            }
+          }
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Texto oculto para SEO -->
+    <div class="visually-hidden">
+      <h2>Gestión de medicamentos disponibles</h2>
+      <p>Panel de administración para gestionar los convenios e Si Se Pede A.C, 
+         incluyendo agregar, editar y buscar convenios disponibles.</p>
+    </div>
+
+  </div>
+</section>
+
+

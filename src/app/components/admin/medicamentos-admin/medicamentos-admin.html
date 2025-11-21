@@ -1,1 +1,103 @@
-<p>medicamentos-admin works!</p>
+<!-- medicamentos-admin.component.html -->
+<section class="medicamentos-admin-section" aria-labelledby="medicamentos-admin-heading">
+  <div class="container-fluid">
+    
+    <!-- Header con título y menú hamburguesa -->
+    <header class="medicamentos-admin-header">
+      <h1 id="medicamentos-admin-heading" class="medicamentos-admin-title">Medicamentos Disponibles</h1>
+    </header>
+
+    <!-- Contenedor principal -->
+    <div class="row justify-content-center mt-4">
+      <div class="col-12 col-md-10 col-lg-8">
+        
+        <!-- Barra de búsqueda -->
+        <div class="search-container">
+          <div class="search-input-wrapper">
+            <i class="bi bi-search search-icon" aria-hidden="true"></i>
+            <input 
+              type="text" 
+              class="search-input"
+              placeholder="Buscar medicamento"
+              [(ngModel)]="terminoBusqueda"
+              (input)="filtrarMedicamentos()"
+              aria-label="Buscar medicamento por nombre"
+            />
+          </div>
+        </div>
+
+        <!-- Botón Agregar Medicamento -->
+        <button 
+          class="btn-agregar"
+          (click)="irAAgregar()"
+          aria-label="Agregar nuevo medicamento"
+        >
+          Agregar medicamento
+        </button>
+
+        <!-- Lista de medicamentos -->
+        <div class="medicamentos-lista">
+          
+          @if (cargando()) {
+            <!-- Estado de carga -->
+            <div class="loading-state">
+              <div class="spinner"></div>
+              <p>Cargando medicamentos...</p>
+            </div>
+          }
+
+          @else if (medicamentosFiltrados().length === 0 && terminoBusqueda.length > 0) {
+            <!-- No hay resultados de búsqueda -->
+            <div class="empty-state">
+              <i class="bi bi-search" aria-hidden="true"></i>
+              <p>No se encontraron medicamentos con "{{ terminoBusqueda }}"</p>
+            </div>
+          }
+
+          @else if (medicamentosFiltrados().length === 0) {
+            <!-- No hay medicamentos -->
+            <div class="empty-state">
+              <i class="bi bi-inbox" aria-hidden="true"></i>
+              <p>No hay medicamentos disponibles</p>
+              <button class="btn-empty-action" (click)="irAAgregar()">
+                Agregar el primero
+              </button>
+            </div>
+          }
+
+          @else {
+            <!-- Lista de medicamentos -->
+            @for (medicamento of medicamentosFiltrados(); track medicamento.id) {
+              <div class="medicamento-item">
+                <div class="medicamento-info">
+                  <h3 class="medicamento-nombre">{{ medicamento.nombre }}</h3>
+                  <p class="medicamento-presentacion">{{ medicamento.presentacion || 'Sin presentación' }}</p>
+                  @if (medicamento.cantidad !== undefined) {
+                    <p class="medicamento-cantidad">Disponibles: {{ medicamento.cantidad }}</p>
+                  }
+                </div>
+                <button 
+                  class="btn-editar"
+                  (click)="irAEditar(medicamento.id!)"
+                  [attr.aria-label]="'Editar medicamento ' + medicamento.nombre"
+                >
+                  Editar
+                </button>
+              </div>
+            }
+          }
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Texto oculto para SEO -->
+    <div class="visually-hidden">
+      <h2>Gestión de medicamentos disponibles</h2>
+      <p>Panel de administración para gestionar el inventario de medicamentos, 
+         incluyendo agregar, editar y buscar medicamentos disponibles.</p>
+    </div>
+
+  </div>
+</section>
