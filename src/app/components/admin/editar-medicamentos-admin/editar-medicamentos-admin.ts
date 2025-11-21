@@ -1,9 +1,12 @@
-// agregar-medicamento.component.ts
-import { Component, signal, OnInit, ViewChild } from '@angular/core';
+// editar-medicamentos-admin.component.ts
+import { Component, signal, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink, Router } from '@angular/router';
+import { RouterLink, Router, ActivatedRoute } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { Subscription } from 'rxjs';
 import { MensajeExito } from '../../mensaje-exito/mensaje-exito';
+import { MedicamentosService } from '../../../services/medicamentos';
+import Medicamento from '../../../interfaces/medicamentos.interface';
 
 @Component({
   selector: 'app-editar-medicamento',
@@ -11,7 +14,7 @@ import { MensajeExito } from '../../mensaje-exito/mensaje-exito';
   templateUrl: './editar-medicamentos-admin.html',
   styleUrl: './editar-medicamentos-admin.css',
 })
-export class EditarMedicamentosAdmin implements OnInit {
+export class EditarMedicamentosAdmin implements OnInit, OnDestroy {
   
   @ViewChild('modalExito') modalExito!: MensajeExito;
 
@@ -21,6 +24,9 @@ export class EditarMedicamentosAdmin implements OnInit {
   // Signal para controlar el estado de envío
   enviando = signal<boolean>(false);
 
+  // Signal para el estado de carga
+  cargando = signal<boolean>(true);
+
   // Objeto del formulario
   formulario = {
     nombre: '',
@@ -28,20 +34,62 @@ export class EditarMedicamentosAdmin implements OnInit {
     cantidad: null as number | null
   };
 
-  // ID del medicamento (si estamos editando uno existente)
-  medicamentoId: string | null = null;
+  // ID del medicamento que se está editando
+  medicamentoId: string = '';
 
-  constructor(private router: Router) {}
+  // Suscripciones
+  private medicamentosSubscription?: Subscription;
+
+  constructor(
+    private router: Router,
+    private route: ActivatedRoute,
+    private medicamentosService: MedicamentosService
+  ) {}
 
   ngOnInit(): void {
-    // Aquí podrías cargar los datos del medicamento si estamos en modo edición
-    // Por ejemplo, desde route params:
-    // this.route.params.subscribe(params => {
-    //   if (params['id']) {
-    //     this.medicamentoId = params['id'];
-    //     this.cargarMedicamento(params['id']);
-    //   }
-    // });
+    // Obtener el ID del medicamento desde la URL
+    this.route.params.subscribe(params => {
+      if (params['id']) {
+        this.medicamentoId = params['id'];
+        this.cargarMedicamento();
+      } else {
+        alert('No se proporcionó un ID de medicamento');
+        this.router.navigate(['/admin/medicamentos-admin']);
+      }
+    });
+  }
+
+  ngOnDestroy(): void {
+    // Limpiar suscripciones
+    if (this.medicamentosSubscription) {
+      this.medicamentosSubscription.unsubscribe();
+    }
+  }
+
+  /**
+   * Carga los datos del medicamento desde Firebase
+   */
+  private cargarMedicamento(): void {
+    this.cargando.set(true);
+
+    // Obtener todos los medicamentos y buscar el que coincida con el ID
+    this.medicamentosSubscription = this.medicamentosService.getMedicamentos().subscribe({
+      next: (medicamentos: Medicamento[]) => {
+        const medicamento = medicamentos.find(m => m.id === this.medicamentoId);
+        
+        if (medicamento) {
+          this.formulario = {
+            nombre: medicamento.nombre,
+            presentacion: medicamento.presentacion || '',
+            cantidad: medicamento.cantidad || 0
+          };
+          this.cargando.set(false);
+        } else {
+          alert('Medicamento no encontrado');
+          this.router.navigate(['/admin/medicamentos-admin']);
+        }
+      },
+    });
   }
 
   /**
@@ -59,48 +107,32 @@ export class EditarMedicamentosAdmin implements OnInit {
   }
 
   /**
-   * Maneja el envío del formulario (guardar)
+   * Maneja el envío del formulario (actualizar)
    */
   onSubmit(): void {
     if (this.validarFormulario()) {
       this.enviando.set(true);
 
-      console.log('Medicamento a guardar:', this.formulario);
+      const datosActualizados: Partial<Medicamento> = {
+        nombre: this.formulario.nombre.trim(),
+        presentacion: this.formulario.presentacion.trim(),
+        cantidad: this.formulario.cantidad || 0
+      };
 
-      // Aquí harías la petición HTTP a tu backend
-      // if (this.medicamentoId) {
-      //   // Actualizar medicamento existente
-      //   this.medicamentoService.actualizar(this.medicamentoId, this.formulario).subscribe({
-      //     next: (response) => {
-      //       console.log('Medicamento actualizado:', response);
-      //       this.mostrarMensajeExito('actualizado');
-      //     },
-      //     error: (error) => {
-      //       console.error('Error al actualizar:', error);
-      //       this.enviando.set(false);
-      //       alert('Error al guardar. Por favor intenta de nuevo.');
-      //     }
-      //   });
-      // } else {
-      //   // Crear nuevo medicamento
-      //   this.medicamentoService.crear(this.formulario).subscribe({
-      //     next: (response) => {
-      //       console.log('Medicamento creado:', response);
-      //       this.mostrarMensajeExito('creado');
-      //     },
-      //     error: (error) => {
-      //       console.error('Error al crear:', error);
-      //       this.enviando.set(false);
-      //       alert('Error al guardar. Por favor intenta de nuevo.');
-      //     }
-      //   });
-      // }
+      console.log('Actualizando medicamento:', this.medicamentoId, datosActualizados);
 
-      // Simulación de respuesta del servidor
-      setTimeout(() => {
-        this.enviando.set(false);
-        this.mostrarMensajeExito('guardado');
-      }, 1500);
+      // Actualizar en Firebase
+      this.medicamentosService.actualizarMedicamento(this.medicamentoId, datosActualizados)
+        .then(() => {
+          console.log('Medicamento actualizado exitosamente');
+          this.enviando.set(false);
+          this.mostrarMensajeExito('actualizado');
+        })
+        .catch((error) => {
+          console.error('Error al actualizar medicamento:', error);
+          this.enviando.set(false);
+          alert('Error al actualizar el medicamento. Por favor intenta de nuevo.');
+        });
     }
   }
 
@@ -110,50 +142,41 @@ export class EditarMedicamentosAdmin implements OnInit {
   eliminarMedicamento(event: Event): void {
     event.preventDefault();
 
-    const confirmar = confirm('¿Estás seguro de que deseas eliminar este medicamento?');
+    const confirmar = confirm(
+      `¿Estás seguro de que deseas eliminar "${this.formulario.nombre}"?\n\nEsta acción no se puede deshacer.`
+    );
     
     if (confirmar) {
       this.enviando.set(true);
 
       console.log('Eliminando medicamento:', this.medicamentoId);
 
-      // Aquí harías la petición HTTP para eliminar
-      // this.medicamentoService.eliminar(this.medicamentoId).subscribe({
-      //   next: (response) => {
-      //     console.log('Medicamento eliminado:', response);
-      //     this.mostrarMensajeExito('eliminado');
-      //   },
-      //   error: (error) => {
-      //     console.error('Error al eliminar:', error);
-      //     this.enviando.set(false);
-      //     alert('Error al eliminar. Por favor intenta de nuevo.');
-      //   }
-      // });
-
-      // Simulación de respuesta del servidor
-      setTimeout(() => {
-        this.enviando.set(false);
-        this.mostrarMensajeExito('eliminado');
-      }, 1500);
+      // Eliminar de Firebase
+      this.medicamentosService.eliminarMedicamento(this.medicamentoId)
+        .then(() => {
+          console.log('Medicamento eliminado exitosamente');
+          this.enviando.set(false);
+          this.mostrarMensajeExito('eliminado');
+        })
+        .catch((error) => {
+          console.error('Error al eliminar medicamento:', error);
+          this.enviando.set(false);
+          alert('Error al eliminar el medicamento. Por favor intenta de nuevo.');
+        });
     }
   }
 
   /**
    * Muestra mensaje de éxito según la acción
    */
-  private mostrarMensajeExito(accion: 'guardado' | 'creado' | 'actualizado' | 'eliminado'): void {
+  private mostrarMensajeExito(accion: 'actualizado' | 'eliminado'): void {
     let titulo = '';
     let mensaje = '';
     
     switch(accion) {
-      case 'guardado':
       case 'actualizado':
         titulo = '¡Medicamento Actualizado!';
         mensaje = 'Los cambios se han guardado correctamente';
-        break;
-      case 'creado':
-        titulo = '¡Medicamento Creado!';
-        mensaje = 'El medicamento se ha agregado correctamente';
         break;
       case 'eliminado':
         titulo = '¡Medicamento Eliminado!';
@@ -165,10 +188,8 @@ export class EditarMedicamentosAdmin implements OnInit {
       titulo: titulo,
       mensaje: mensaje,
       textoBoton: 'Aceptar',
-      rutaNavegacion: '/admin/medicamentos'
+      rutaNavegacion: '/admin/medicamentos-admin'
     });
-    
-    this.limpiarFormulario();
   }
 
   /**
@@ -185,49 +206,11 @@ export class EditarMedicamentosAdmin implements OnInit {
       return false;
     }
 
-    if (!this.formulario.cantidad || this.formulario.cantidad < 0) {
-      alert('Por favor ingresa una cantidad válida');
+    if (this.formulario.cantidad === null || this.formulario.cantidad < 0) {
+      alert('Por favor ingresa una cantidad válida (0 o mayor)');
       return false;
     }
 
     return true;
-  }
-
-  /**
-   * Carga los datos de un medicamento existente
-   */
-  private cargarMedicamento(id: string): void {
-    // Aquí harías la petición HTTP para obtener el medicamento
-    // this.medicamentoService.obtenerPorId(id).subscribe({
-    //   next: (medicamento) => {
-    //     this.formulario = {
-    //       nombre: medicamento.nombre,
-    //       presentacion: medicamento.presentacion,
-    //       cantidad: medicamento.cantidad
-    //     };
-    //   },
-    //   error: (error) => {
-    //     console.error('Error al cargar medicamento:', error);
-    //     alert('Error al cargar el medicamento');
-    //   }
-    // });
-
-    // Simulación de datos
-    this.formulario = {
-      nombre: 'Paracetamol',
-      presentacion: 'Tabletas 500mg',
-      cantidad: 50
-    };
-  }
-
-  /**
-   * Limpia el formulario después del envío
-   */
-  private limpiarFormulario(): void {
-    this.formulario = {
-      nombre: '',
-      presentacion: '',
-      cantidad: null
-    };
   }
 }

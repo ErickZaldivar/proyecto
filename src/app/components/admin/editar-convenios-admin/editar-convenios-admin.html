@@ -1,1 +1,113 @@
-<p>editar-convenios-admin works!</p>
+<!-- editar-medicamentos-admin.html -->
+<section class="editar-convenio-section" aria-labelledby="editar-convenio-heading">
+  <div class="container-fluid">
+    
+    <!-- Header con título y menú hamburguesa -->
+    <header class="editar-convenio-header">
+      <h1 id="editar-convenio-heading" class="editar-convenio-title">Editar Convenio</h1>
+    </header>
+
+    <!-- Contenedor principal -->
+    <div class="row justify-content-center mt-4">
+      <div class="col-12 col-md-10 col-lg-8">
+        
+        @if (cargando()) {
+          <!-- Mientras carga el medicamento -->
+          <div class="loading-state">
+            <div class="spinner"></div>
+            <p>Cargando convenio...</p>
+          </div>
+        } @else {
+          <!-- Tarjeta azul con formulario -->
+          <div class="convenio-card">
+            
+            <h2 class="convenio-subtitle">Edita los datos del convenio</h2>
+            
+            <form (ngSubmit)="onSubmit()" #convenioForm="ngForm" class="convenio-form">
+              
+              <!-- Nombre del medicamento -->
+              <div class="form-group">
+                <input 
+                  type="text" 
+                  id="nombre"
+                  name="nombre"
+                  [(ngModel)]="formulario.nombre"
+                  required
+                  class="form-control"
+                  placeholder="Nombre de la empresa"
+                  aria-label="Nombre de la empresa"
+                  aria-required="true"
+                />
+              </div>
+
+              <!-- Presentación -->
+              <div class="form-group">
+                <input 
+                  type="text" 
+                  id="direccion"
+                  name="direccion"
+                  [(ngModel)]="formulario.direccion"
+                  required
+                  class="form-control"
+                  placeholder="Direccion del negocio"
+                  aria-label="Direccion del negocio"
+                  aria-required="true"
+                />
+              </div>
+
+              <!-- Cantidad disponible -->
+              <div class="form-group">
+                <input 
+                  type="text" 
+                  id="descripcion"
+                  name="descripcion"
+                  [(ngModel)]="formulario.descripcion"
+                  required
+                  class="form-control"
+                  placeholder="Descripcion del convenio"
+                  aria-label="Descripcion del convenio"
+                  aria-required="true"
+                />
+              </div>
+
+              <!-- Botones de acción -->
+              <div class="form-actions">
+                <button 
+                  type="button"
+                  class="btn-eliminar"
+                  [disabled]="enviando()"
+                  aria-label="Eliminar convenio"
+                  (click)="eliminarConvenio($event)"
+                >
+                  Eliminar
+                </button>
+
+                <button 
+                  type="submit" 
+                  class="btn-guardar"
+                  [disabled]="!convenioForm.valid || enviando()"
+                  aria-label="Guardar cambios del convenio"
+                >
+                  {{ enviando() ? 'Guardando...' : 'Listo' }}
+                </button>
+              </div>
+
+            </form>
+
+          </div>
+        }
+
+      </div>
+    </div>
+
+    <!-- Texto oculto para SEO -->
+    <div class="visually-hidden">
+      <h2>Formulario de edición de convenio</h2>
+      <p>Edita la información del convenio incluyendo nombre de la empresa, direccion y descripcion del convenio.</p>
+    </div>
+
+    <!-- Modal de mensaje de éxito -->
+    <app-mensaje-exito #modalExito></app-mensaje-exito>
+
+  </div>
+</section>

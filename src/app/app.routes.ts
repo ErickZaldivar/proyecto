@@ -76,8 +76,9 @@ export const routes: Routes = [
         loadComponent: () => import('./components/admin/agregar-medicamentos-admin/agregar-medicamentos-admin').then(m => m.AgregarMedicamentosAdmin)
       },
       {
-        path: 'editar-medicamentos-admin',
-        loadComponent: () => import('./components/admin/editar-medicamentos-admin/editar-medicamentos-admin').then(m => m.EditarMedicamentosAdmin)
+        path: 'editar-medicamentos-admin/:id',  // ← MUY IMPORTANTE el /:id
+        loadComponent: () => import('./components/admin/editar-medicamentos-admin/editar-medicamentos-admin')
+          .then(m => m.EditarMedicamentosAdmin)
       },
 
       // RUTAS PARA LA SECCION BOLSA DE TRABAJO
@@ -104,8 +105,9 @@ export const routes: Routes = [
         loadComponent: () => import('./components/admin/agregar-convenios-admin/agregar-convenios-admin').then(m => m.AgregarConveniosAdmin)
       },
       {
-        path: 'editar-convenios-admin',
-        loadComponent: () => import('./components/admin/editar-convenios-admin/editar-convenios-admin').then(m => m.EditarConveniosAdmin)
+        path: 'editar-convenios-admin/:id',  // ← MUY IMPORTANTE el /:id
+        loadComponent: () => import('./components/admin/editar-convenios-admin/editar-convenios-admin')
+          .then(m => m.EditarConveniosAdmin)
       },
     ]
   },
