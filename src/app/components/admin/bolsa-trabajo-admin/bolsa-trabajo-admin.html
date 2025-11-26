@@ -1,1 +1,98 @@
-<p>bolsa-trabajo-admin works!</p>
+<section class="trabajos-admin-section" aria-labelledby="trabajos-admin-heading">
+  <div class="container-fluid">
+
+    <!-- Header -->
+    <header class="trabajos-admin-header">
+      <h1 id="trabajos-admin-heading" class="trabajos-admin-title">Bolsa de Trabajo</h1>
+    </header>
+
+    <div class="row justify-content-center mt-4">
+      <div class="col-12 col-md-10 col-lg-8">
+
+        <!-- Barra de búsqueda -->
+        <div class="search-container">
+          <div class="search-input-wrapper">
+            <i class="bi bi-search search-icon" aria-hidden="true"></i>
+            <input 
+              type="text"
+              class="search-input"
+              placeholder="Buscar trabajo"
+              [(ngModel)]="terminoBusqueda"
+              (input)="filtrarTrabajos()"
+              aria-label="Buscar trabajos por nombre"
+            />
+          </div>
+        </div>
+
+        <!-- Botón Agregar -->
+        <button 
+          class="btn-agregar"
+          (click)="irAAgregar()"
+          aria-label="Agregar nuevo trabajo"
+        >
+          Agregar trabajo
+        </button>
+
+        <!-- Lista -->
+        <div class="trabajos-lista">
+
+          @if (cargando()) {
+            <!-- Cargando -->
+            <div class="loading-state">
+              <div class="spinner"></div>
+              <p>Cargando trabajos...</p>
+            </div>
+          }
+
+          @else if (trabajosFiltrados().length === 0 && terminoBusqueda.length > 0) {
+            <!-- Sin resultados -->
+            <div class="empty-state">
+              <i class="bi bi-search" aria-hidden="true"></i>
+              <p>No se encontraron trabajos que coincidan con "{{ terminoBusqueda }}"</p>
+            </div>
+          }
+
+          @else if (trabajosFiltrados().length === 0) {
+            <!-- Lista vacía -->
+            <div class="empty-state">
+              <i class="bi bi-inbox" aria-hidden="true"></i>
+              <p>No hay trabajos disponibles</p>
+              <button class="btn-empty-action" (click)="irAAgregar()">
+                Agregar el primero
+              </button>
+            </div>
+          }
+
+          @else {
+            <!-- Lista de trabajos -->
+            @for (trabajo of trabajosFiltrados(); track trabajo.id) {
+              <div class="trabajo-item">
+                <div class="trabajo-info">
+                  <h3 class="trabajo-nombre">{{ trabajo.nombre }}</h3>
+                  <p class="trabajo-direccion">{{ trabajo.direccion || 'Sin dirección' }}</p>
+                  <p class="trabajo-direccion">{{ trabajo.descripcion || 'sin descripcion'}}</p>
+                </div>
+                <button 
+                  class="btn-editar"
+                  (click)="irAEditar(trabajo.id!)"
+                  [attr.aria-label]="'Editar trabajo ' + trabajo.nombre"
+                >
+                  Editar
+                </button>
+              </div>
+            }
+          }
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Texto oculto SEO -->
+    <div class="visually-hidden">
+      <h2>Panel de administración de bolsa de trabajo</h2>
+      <p>Sección para administrar ofertas laborales registradas por la organización, incluyendo agregar, editar y buscar trabajos disponibles.</p>
+    </div>
+
+  </div>
+</section>

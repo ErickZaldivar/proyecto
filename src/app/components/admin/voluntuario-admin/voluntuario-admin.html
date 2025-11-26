@@ -1,0 +1,83 @@
+<section class="editar-voluntuario-section" aria-labelledby="editar-voluntuario-heading">
+  <div class="container-fluid">
+
+    <header class="editar-voluntuario-header">
+      <h1 id="editar-voluntuario-heading" class="editar-voluntuario-title">Editar Voluntuario</h1>
+    </header>
+
+    <div class="row justify-content-center mt-4">
+      <div class="col-12 col-md-10 col-lg-8">
+
+        @if (cargando()) {
+          <div class="loading-state">
+            <div class="spinner"></div>
+            <p>Cargando voluntuario...</p>
+          </div>
+        } @else {
+
+          <div class="voluntuario-card">
+
+            <h2 class="voluntuario-subtitle">Edita los datos del voluntuario</h2>
+
+            <form #voluntuarioForm="ngForm" class="voluntuario-form">
+
+              <div class="form-group">
+                <input type="text" name="nombre" [(ngModel)]="formulario.nombre" required class="form-control" placeholder="Nombre" />
+              </div>
+
+              <div class="form-group">
+                <input type="text" name="apellidoPaterno" [(ngModel)]="formulario.apellidoPaterno" required class="form-control" placeholder="Apellido paterno" />
+              </div>
+
+              <div class="form-group">
+                <input type="text" name="apellidoMaterno" [(ngModel)]="formulario.apellidoMaterno" required class="form-control" placeholder="Apellido materno" />
+              </div>
+
+              <div class="form-group">
+                <input type="number" name="edad" [(ngModel)]="formulario.edad" class="form-control" placeholder="Edad" />
+              </div>
+
+              <div class="form-group">
+                <input type="email" name="email" [(ngModel)]="formulario.email" class="form-control" placeholder="Correo electrónico" />
+              </div>
+
+              <div class="form-group">
+                <input type="number" name="telefono" [(ngModel)]="formulario.telefono" class="form-control" placeholder="Número telefónico" />
+              </div>
+
+              <div class="form-actions">
+
+                <!-- Eliminar -->
+                <button
+                  type="button"
+                  class="btn-eliminar"
+                  [disabled]="enviando()"
+                  (click)="eliminarVoluntuario($event)"
+                >
+                  Eliminar
+                </button>
+
+                <!-- Volver -->
+                <button
+                  type="button"
+                  class="btn-guardar"
+                  (click)="volver()"
+                >
+                  Volver
+                </button>
+
+              </div>
+
+            </form>
+
+          </div>
+
+        }
+
+      </div>
+    </div>
+
+    <app-mensaje-exito #modalExito></app-mensaje-exito>
+
+  </div>
+</section>
