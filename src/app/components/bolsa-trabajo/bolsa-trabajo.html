@@ -9,6 +9,19 @@
     <div class="row justify-content-center mt-4">
       <div class="col-12 col-md-10 col-lg-8">
 
+        <!-- Texto informativo -->
+        <div class="info-card">
+          <p>
+            Este apartado del sistema está dedicado a mostrar una lista de negocios locales que están a favor de la inclusión laboral para personas con discapacidad.
+          </p>
+          <p class="mt-2">
+            Esta inclusión laboral es impulsada por el gobierno actual a través del programa Jóvenes Construyendo el Futuro. Nosotros únicamente guiamos a las personas para que puedan formar parte del programa, pero no nos corresponde canalizar directamente a los beneficiarios con los comercios.
+          </p>
+          <p class="mt-2">
+            Si te interesa formar parte del programa puedes acudir a nuestras oficinas o ponerte en contacto con nosotros por medios virtuales para brindarte más información.
+          </p>
+        </div>
+
         <!-- Barra de búsqueda -->
         <div class="search-container">
           <div class="search-input-wrapper">
@@ -24,13 +37,10 @@
           </div>
         </div>
 
-        <!-- Botón Agregar -->
-
         <!-- Lista -->
         <div class="trabajos-lista">
 
           @if (cargando()) {
-            <!-- Cargando -->
             <div class="loading-state">
               <div class="spinner"></div>
               <p>Cargando trabajos...</p>
@@ -38,7 +48,6 @@
           }
 
           @else if (trabajosFiltrados().length === 0 && terminoBusqueda.length > 0) {
-            <!-- Sin resultados -->
             <div class="empty-state">
               <i class="bi bi-search" aria-hidden="true"></i>
               <p>No se encontraron trabajos que coincidan con "{{ terminoBusqueda }}"</p>
@@ -46,7 +55,6 @@
           }
 
           @else if (trabajosFiltrados().length === 0) {
-            <!-- Lista vacía -->
             <div class="empty-state">
               <i class="bi bi-inbox" aria-hidden="true"></i>
               <p>No hay trabajos disponibles</p>
@@ -54,13 +62,12 @@
           }
 
           @else {
-            <!-- Lista de trabajos -->
             @for (trabajo of trabajosFiltrados(); track trabajo.id) {
               <div class="trabajo-item">
                 <div class="trabajo-info">
                   <h3 class="trabajo-nombre">{{ trabajo.nombre }}</h3>
                   <p class="trabajo-direccion">{{ trabajo.direccion || 'Sin dirección' }}</p>
-                  <p class="trabajo-direccion">{{ trabajo.descripcion || 'sin descripcion'}}</p>
+                  <p class="trabajo-direccion">{{ trabajo.descripcion || 'Sin descripción'}}</p>
                 </div>
               </div>
             }
@@ -71,7 +78,6 @@
       </div>
     </div>
 
-    <!-- Texto oculto SEO -->
     <div class="visually-hidden">
       <h2>Panel de bolsa de trabajo</h2>
       <p>Sección para ver ofertas laborales registradas por la organización, el objetivo de esta seccion es que los usuarios puedan consultar empresas que ofrecen trabajos para personas con discapacidad.</p>

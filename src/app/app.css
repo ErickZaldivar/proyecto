@@ -94,32 +94,6 @@ body {
   transform: scale(0.95);
 }
 
-/* Botón Home */
-.btn-home {
-  background: none;
-  border: none;
-  color: white;
-  font-size: 24px;
-  cursor: pointer;
-  flex-shrink: 0;
-  padding: 8px 12px;
-  transition: background-color 0.3s, transform 0.2s;
-  border-radius: 4px;
-  order: 3;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.btn-home:hover {
-  background-color: #ff9500;
-  transform: scale(1.1);
-}
-
-.btn-home:active {
-  transform: scale(0.95);
-}
-
 /* Sidebar */
 .sidebar {
   position: fixed;
@@ -150,12 +124,6 @@ body {
 
 .sidebar a:hover {
   background-color: #ff9500;
-}
-
-.sidebar a.active {
-  background-color: #ff9500;
-  font-weight: bold;
-  border-left: 4px solid #ffb84d;
 }
 
 .sidebar a.active {

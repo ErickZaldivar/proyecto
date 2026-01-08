@@ -366,3 +366,77 @@
     width: 100%;
   }
 }
+
+.info-card {
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  padding: 15px 18px;
+  margin-bottom: 18px;
+  font-size: 15px;
+  color: #333;
+  line-height: 1.45;
+}
+
+/* Margen entre párrafos */
+.info-card p {
+  margin: 0;
+}
+
+/* Helper margin */
+.mt-2 {
+  margin-top: 8px;
+}
+
+/* Si ya tenías estilos de trabajos */
+.trabajo-item {
+  background: #fff;
+  border-radius: 10px;
+  padding: 15px 18px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  margin-bottom: 12px;
+}
+
+.trabajo-nombre {
+  font-size: 18px;
+  margin: 0 0 2px 0;
+  font-weight: 600;
+}
+
+.trabajo-direccion {
+  font-size: 15px;
+  color: #444;
+  margin: 0;
+}
+
+/* Ya existentes (por si no estaban) */
+.search-container {
+  margin-bottom: 15px;
+}
+
+.search-input-wrapper {
+  position: relative;
+}
+
+.search-icon {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  font-size: 16px;
+  color: #777;
+}
+
+.search-input {
+  width: 100%;
+  border-radius: 8px;
+  padding: 10px 12px 10px 35px;
+  border: 1px solid #ddd;
+  font-size: 15px;
+}
+
+/* Loading, empty */
+.loading-state, .empty-state {
+  text-align: center;
+  color: #555;
+}

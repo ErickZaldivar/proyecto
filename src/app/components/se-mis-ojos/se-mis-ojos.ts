@@ -13,7 +13,7 @@ export class SeMisOjos implements OnInit {
   
   // Signal para el texto informativo
   textoInformativo = signal<string>(
-    'Se mis ojos es un programa en el cual las personas con discapacidad pueden solicitar un acompañante para algún pendiente que tengan que hacer. También puedes registrarte como voluntario para acompañar a las personas con discapacidad en sus pendientes'
+    'Se mis ojos es un programa en el cual las personas con discapacidad pueden solicitar un acompañante para algún pendiente que tengan que hacer. También puedes registrarte como voluntario para acompañar a las personas con discapacidad en sus pendientes.\n\nUna vez que te registres como voluntario nosotros te contactaremos ya sea por el correo electrónico que registres o por tu número telefónico para darte indicaciones.'
   );
 
   // Signal para controlar el estado del menú
