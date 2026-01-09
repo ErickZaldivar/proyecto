@@ -1,7 +1,7 @@
-<section class="convenios-admin-section" aria-labelledby="medicamentos-admin-heading">
+<section class="convenios-admin-section" aria-labelledby="convenios-admin-heading">
   <div class="container-fluid">
     
-    <!-- Header con título y menú hamburguesa -->
+    <!-- Header con título -->
     <header class="convenios-admin-header">
       <h1 id="convenios-admin-heading" class="convenios-admin-title">Convenios</h1>
     </header>
@@ -9,7 +9,17 @@
     <!-- Contenedor principal -->
     <div class="row justify-content-center mt-4">
       <div class="col-12 col-md-10 col-lg-8">
-        
+
+        <!-- Card informativo -->
+        <div class="info-card">
+          <p>
+            Este apartado del sistema muestra una lista de comercios locales afiliados a nosotros, en los cuales los beneficiarios pueden obtener beneficios como descuentos y promociones.
+          </p>
+          <p>
+            Si te interesa volverte beneficiario, acude a nuestras oficinas físicas ubicadas en Cerrada Gabino #718, Zona Centro (a un costado del templo de Santa Ana) para comenzar con tu trámite.
+          </p>
+        </div>
+
         <!-- Barra de búsqueda -->
         <div class="search-container">
           <div class="search-input-wrapper">
@@ -25,11 +35,10 @@
           </div>
         </div>
 
-        <!-- Lista de medicamentos -->
+        <!-- Lista -->
         <div class="convenios-lista">
           
           @if (cargando()) {
-            <!-- Estado de carga -->
             <div class="loading-state">
               <div class="spinner"></div>
               <p>Cargando convenios...</p>
@@ -37,7 +46,6 @@
           }
 
           @else if (conveniosFiltrados().length === 0 && terminoBusqueda.length > 0) {
-            <!-- No hay resultados de búsqueda -->
             <div class="empty-state">
               <i class="bi bi-search" aria-hidden="true"></i>
               <p>No se encontraron convenios con "{{ terminoBusqueda }}"</p>
@@ -45,7 +53,6 @@
           }
 
           @else if (conveniosFiltrados().length === 0) {
-            <!-- No hay medicamentos -->
             <div class="empty-state">
               <i class="bi bi-inbox" aria-hidden="true"></i>
               <p>No hay convenios disponibles</p>
@@ -53,12 +60,11 @@
           }
 
           @else {
-            <!-- Lista de medicamentos -->
             @for (convenio of conveniosFiltrados(); track convenio.id) {
               <div class="convenio-item">
                 <div class="convenio-info">
                   <h3 class="convenio-nombre">{{ convenio.nombre }}</h3>
-                  <p class="convenio-direccion">{{ convenio.direccion || 'Sin direccion' }}</p>
+                  <p class="convenio-direccion">{{ convenio.direccion || 'Sin dirección' }}</p>
                 </div>
               </div>
             }
@@ -69,14 +75,11 @@
       </div>
     </div>
 
-    <!-- Texto oculto para SEO -->
+    <!-- SEO oculto -->
     <div class="visually-hidden">
-      <h2>Gestión de medicamentos disponibles</h2>
-      <p>Panel de administración para gestionar los convenios e Si Se Pede A.C, 
-         incluyendo agregar, editar y buscar convenios disponibles.</p>
+      <h2>Gestión de convenios locales</h2>
+      <p>Panel para consultar comercios afiliados, ver detalles y buscar convenios disponibles para los beneficiarios.</p>
     </div>
 
   </div>
 </section>
-
-

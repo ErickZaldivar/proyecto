@@ -9,18 +9,18 @@ import { CommonModule } from '@angular/common';
   styleUrl: './contactanos.css',
 })
 export class Contactanos implements OnInit {
-  
+
   // Signals para la información de contacto
   facebookHandle = signal<string>('Si se puede A.C');
   instagramHandle = signal<string>('sise_puede');
-  phoneNumber = signal<string>('6180000000');
+  phoneNumber = signal<string>('+52 618 261 5204');
   email = signal<string>('sisepuede@gmail.com');
 
   // URLs completas de redes sociales
-  facebookUrl = signal<string>('https://www.facebook.com/sisepuede');
-  instagramUrl = signal<string>('https://www.instagram.com/sise_puede');
+  facebookUrl = signal<string>('https://www.facebook.com/oscarzaldivarpollo');
+  instagramUrl = signal<string>('https://www.instagram.com/oscarpoyozaldivar?igsh=MTFwaGtxa2tzamlobw==');
 
-  // Signal para controlar el estado del menú
+  // Nuevo: Signal para menú hamburguesa
   menuOpen = signal<boolean>(false);
 
   // Inputs opcionales para recibir datos del componente padre
@@ -47,21 +47,8 @@ export class Contactanos implements OnInit {
     }
   }
 
-  ngOnInit(): void {
-    // Aquí podrías cargar los datos de contacto desde un servicio
-    // Por ejemplo:
-    // this.contactService.getContactInfo().subscribe(info => {
-    //   this.facebookHandle.set(info.facebook);
-    //   this.instagramHandle.set(info.instagram);
-    //   this.phoneNumber.set(info.phone);
-    //   this.email.set(info.email);
-    // });
-  }
+  ngOnInit(): void {}
 
-  /**
-   * Formatea el número de teléfono para mostrar
-   * Ejemplo: 6180000000 -> 618 000 0000
-   */
   phoneNumberFormatted(): string {
     const phone = this.phoneNumber();
     if (phone.length === 10) {
@@ -70,28 +57,17 @@ export class Contactanos implements OnInit {
     return phone;
   }
 
-  /**
-   * Toggle del menú hamburguesa
-   */
   toggleMenu(): void {
-    this.menuOpen.update(value => !value);
-    
-    // Actualizar aria-expanded en el botón
+    this.menuOpen.update((value: boolean) => !value);
+
     const menuButton = document.querySelector('.menu-toggle');
     if (menuButton) {
       menuButton.setAttribute('aria-expanded', this.menuOpen().toString());
     }
 
-    // Aquí podrías emitir un evento para abrir un menú lateral
-    // this.menuToggled.emit(this.menuOpen());
-    
     console.log('Menú toggled:', this.menuOpen());
   }
 
-  /**
-   * Actualiza toda la información de contacto
-   * @param contactData Objeto con la nueva información de contacto
-   */
   public actualizarContacto(contactData: {
     facebook?: string;
     facebookUrl?: string;

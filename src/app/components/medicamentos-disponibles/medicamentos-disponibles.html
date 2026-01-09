@@ -2,7 +2,7 @@
 <section class="medicamentos-admin-section" aria-labelledby="medicamentos-admin-heading">
   <div class="container-fluid">
     
-    <!-- Header con título y menú hamburguesa -->
+    <!-- Header con título -->
     <header class="medicamentos-admin-header">
       <h1 id="medicamentos-admin-heading" class="medicamentos-admin-title">Medicamentos Disponibles</h1>
     </header>
@@ -10,7 +10,17 @@
     <!-- Contenedor principal -->
     <div class="row justify-content-center mt-4">
       <div class="col-12 col-md-10 col-lg-8">
-        
+
+        <!-- Card informativo -->
+        <div class="info-card">
+          <p>
+            En este apartado del sistema se muestran únicamente los medicamentos disponibles en inventario para apoyar a personas que lo necesiten. No es posible realizar una orden de medicamento desde esta sección.
+          </p>
+          <p>
+            Si necesita alguno de los medicamentos listados, deberá acudir a nuestras oficinas ubicadas en Cerrada Gabino #718, Zona Centro (a un costado del templo de Santa Ana), donde nuestro personal le entregará el medicamento que requiera.
+          </p>
+        </div>
+
         <!-- Barra de búsqueda -->
         <div class="search-container">
           <div class="search-input-wrapper">
@@ -30,7 +40,6 @@
         <div class="medicamentos-lista">
           
           @if (cargando()) {
-            <!-- Estado de carga -->
             <div class="loading-state">
               <div class="spinner"></div>
               <p>Cargando medicamentos...</p>
@@ -38,7 +47,6 @@
           }
 
           @else if (medicamentosFiltrados().length === 0 && terminoBusqueda.length > 0) {
-            <!-- No hay resultados de búsqueda -->
             <div class="empty-state">
               <i class="bi bi-search" aria-hidden="true"></i>
               <p>No se encontraron medicamentos con "{{ terminoBusqueda }}"</p>
@@ -46,7 +54,6 @@
           }
 
           @else if (medicamentosFiltrados().length === 0) {
-            <!-- No hay medicamentos -->
             <div class="empty-state">
               <i class="bi bi-inbox" aria-hidden="true"></i>
               <p>No hay medicamentos disponibles</p>
@@ -54,7 +61,6 @@
           }
 
           @else {
-            <!-- Lista de medicamentos -->
             @for (medicamento of medicamentosFiltrados(); track medicamento.id) {
               <div class="medicamento-item">
                 <div class="medicamento-info">
@@ -73,11 +79,9 @@
       </div>
     </div>
 
-    <!-- Texto oculto para SEO -->
     <div class="visually-hidden">
       <h2>Gestión de medicamentos disponibles</h2>
-      <p>Panel de medicamentos para consultar el inventario de medicamentos, 
-         incluyendo nombre, presentacion, cantidad y buscar medicamentos disponibles.</p>
+      <p>Panel para consultar el inventario de medicamentos, incluyendo nombre, presentación y cantidad.</p>
     </div>
 
   </div>
