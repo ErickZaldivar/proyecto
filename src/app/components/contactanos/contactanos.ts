@@ -13,12 +13,12 @@ export class Contactanos implements OnInit {
   // Signals para la información de contacto
   facebookHandle = signal<string>('Si se puede A.C');
   instagramHandle = signal<string>('sise_puede');
-  phoneNumber = signal<string>('6180000000');
+  phoneNumber = signal<string>('+52 618 261 5204');
   email = signal<string>('sisepuede@gmail.com');
 
   // URLs completas de redes sociales
-  facebookUrl = signal<string>('https://www.facebook.com/sisepuede');
-  instagramUrl = signal<string>('https://www.instagram.com/sise_puede');
+  facebookUrl = signal<string>('https://www.facebook.com/oscarzaldivarpollo');
+  instagramUrl = signal<string>('https://www.instagram.com/oscarpoyozaldivar?igsh=MTFwaGtxa2tzamlobw==');
 
   // Nuevo: Signal para menú hamburguesa
   menuOpen = signal<boolean>(false);
