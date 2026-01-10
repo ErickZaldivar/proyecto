@@ -1,1 +1,141 @@
-<p>login-admin works!</p>
+<div class="background-container">
+    <div class="floating-elements">
+        <div class="element pill-shape"></div>
+        <div class="element molecule-structure"></div>
+        <div class="element data-wave"></div>
+    </div>
+    <div class="light-effects">
+        <div class="light blue-light"></div>
+        <div class="light orange-light"></div>
+    </div>
+</div>
+
+<div class="main-wrapper">
+    <div class="login-frame">
+        <!-- Header Centralizado -->
+        <div class="frame-header">
+            <div class="brand-section">
+                <div class="logo-container">
+                    <div class="logo">
+                        <i class="fas fa-capsules"></i>
+                    </div>
+                    <div class="logo-glow"></div>
+                </div>
+                <div class="brand-content">
+                    <h1>Si se puede</h1>
+                    <p class="system-description">Sistema de Gestión Farmacéutica</p>
+                </div>
+            </div>
+            <div class="access-indicator">
+                <i class="fas fa-user-shield"></i>
+                Acceso Administrativo
+            </div>
+        </div>
+
+        <!-- Contenido Principal Centrado -->
+        <div class="frame-content">
+            <div class="welcome-message">
+                <h2>Bienvenido de nuevo</h2>
+                <p>Ingrese sus credenciales para acceder al sistema</p>
+            </div>
+
+            <div class="auth-form">
+                <div class="form-fields">
+                    <div class="input-group">
+                        <div class="input-container">
+                            <div class="input-icon">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <input 
+                                type="text" 
+                                [(ngModel)]="username"
+                                placeholder="Usuario corporativo"
+                                required
+                            >
+                            <div class="input-underline"></div>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="input-container">
+                            <div class="input-icon">
+                                <i class="fas fa-key"></i>
+                            </div>
+                            <input 
+                                [type]="showPassword ? 'text' : 'password'"
+                                [(ngModel)]="password"
+                                placeholder="Contraseña de acceso"
+                                required
+                            >
+                            <div class="input-underline"></div>
+                            <button type="button" class="visibility-toggle" 
+                                    (click)="togglePasswordVisibility()">
+                                <i class="fas" [class.fa-eye]="!showPassword" [class.fa-eye-slash]="showPassword"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Opciones Simplificadas -->
+                <div class="form-options">
+                    <label class="option-checkbox">
+                        <input type="checkbox" id="rememberSession">
+                        <span class="checkmark"></span>
+                        <span class="option-text">Recordar sesión</span>
+                    </label>
+                </div>
+
+                <!-- Botón con evento Angular -->
+                <button class="primary-button" (click)="onLogin()" [disabled]="isLoading">
+                    <div class="button-content">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span>Acceder al Sistema</span>
+                    </div>
+                    <div class="button-loader" *ngIf="isLoading">
+                        <div class="loader-spinner"></div>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Información de Seguridad -->
+            <div class="security-info">
+                <div class="security-grid">
+                    <div class="security-item">
+                        <i class="fas fa-shield-check"></i>
+                        <div class="security-details">
+                            <span class="security-title">Conexión Segura</span>
+                            <span class="security-status">SSL Activado</span>
+                        </div>
+                    </div>
+                    <div class="security-item">
+                        <i class="fas fa-clock"></i>
+                        <div class="security-details">
+                            <span class="security-title">Sesión</span>
+                            <span class="security-status">30 minutos</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Mejorado -->
+        <div class="frame-footer">
+            <div class="compliance-section">
+                <div class="compliance-badges">
+                    <div class="badge">
+                        <i class="fas fa-hipbox"></i>
+                        HIPAA Compliant
+                    </div>
+                    <div class="badge">
+                        <i class="fas fa-certificate"></i>
+                        ISO 27001
+                    </div>
+                </div>
+                <div class="system-details">
+                    <span class="version">v4.2.1 Enterprise</span>
+                    <span class="copyright">© 2024 PharmaSystem</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
