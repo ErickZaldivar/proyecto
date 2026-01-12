@@ -1,0 +1,1 @@
+import{Oa as o,fb as e,gb as i,vb as a}from"./chunk-5S6VQ22C.js";var m=class t{static \u0275fac=function(n){return new(n||t)};static \u0275cmp=o({type:t,selectors:[["app-voluntuario-admin"]],decls:2,vars:0,template:function(n,u){n&1&&(e(0,"p"),a(1,"voluntuario-admin works!"),i())},encapsulation:2})};export{m as VoluntuarioAdmin};
