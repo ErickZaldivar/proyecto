@@ -62,9 +62,14 @@ export const routes: Routes = [
         pathMatch: 'full'
       },
       {
+        path: 'login-admin',
+        loadComponent: () => import('./components/admin/login-admin/login-admin').then(m => m.LoginAdmin)
+      },
+      {
         path: 'home-admin',
         loadComponent: () => import('./components/admin/home-admin/home-admin').then(m => m.HomeAdmin)
       },
+      
 
       //RUTAS PARA SECCION DE MEDICAMENTOS
       {
@@ -91,9 +96,8 @@ export const routes: Routes = [
         loadComponent: () => import('./components/admin/agregar-bolsa-trabajo-admin/agregar-bolsa-trabajo-admin').then(m => m.AgregarBolsaTrabajoAdmin)
       },
       {
-        path: 'editar-bolsa-trabajo-admin/:id',  // ← MUY IMPORTANTE el /:id
-        loadComponent: () => import('./components/admin/editar-bolsa-trabajo-admin/editar-bolsa-trabajo-admin')
-          .then(m => m.EditarBolsaTrabajoAdmin)
+        path: 'editar-bolsa-trabajo-admin',
+        loadComponent: () => import('./components/admin/editar-bolsa-trabajo-admin/editar-bolsa-trabajo-admin').then(m => m.EditarBolsaTrabajoAdmin)
       },
 
       //RUTAS PARA LA SECCION DE CONVENIOS
@@ -109,17 +113,6 @@ export const routes: Routes = [
         path: 'editar-convenios-admin/:id',  // ← MUY IMPORTANTE el /:id
         loadComponent: () => import('./components/admin/editar-convenios-admin/editar-convenios-admin')
           .then(m => m.EditarConveniosAdmin)
-      },
-
-      //RUTAS PARA VOLUNTUARIOS ADMIN
-      {
-        path: 'voluntuarios-admin',
-        loadComponent: () => import('./components/admin/voluntuarios-admin/voluntuarios-admin').then(m => m.VoluntuariosAdmin)
-      },
-      {
-        path: 'voluntuario-admin/:id',  // ← MUY IMPORTANTE el /:id
-        loadComponent: () => import('./components/admin/voluntuario-admin/voluntuario-admin')
-          .then(m => m.VoluntuarioAdmin)
       },
     ]
   },

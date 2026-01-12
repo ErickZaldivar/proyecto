@@ -3,51 +3,81 @@
     <i class="bi bi-list"></i>
   </button>
 
-  <div class="search-wrapper">
-    <div class="search-container">
-      <input 
-        type="text" 
-        placeholder="Buscar..." 
-        aria-label="Buscar"
-        [(ngModel)]="searchTerm"
-        (input)="filterMenu()"
-        (focus)="showDropdown = true"
-      />
-      <button (click)="executeSearch()" aria-label="Buscar">
-        <i class="bi bi-search"></i>
-      </button>
-    </div>
-    
-    <!-- Dropdown de sugerencias -->
-    <div class="search-dropdown" *ngIf="showDropdown && filteredMenu.length > 0">
-      <div 
-        class="search-item" 
-        *ngFor="let item of filteredMenu"
-        (click)="navigate(item)"
-      >
-        <i class="bi bi-arrow-right-circle"></i>
-        {{ item.label }}
-      </div>
-    </div>
+  <div class="search-container">
+    <input type="text" placeholder="Buscar..." aria-label="Buscar" />
+    <button aria-label="Buscar">
+      <i class="bi bi-search"></i>
+    </button>
   </div>
 
   <button class="btn-home" routerLink="/home" aria-label="Ir al inicio">
     <i class="bi bi-house-fill"></i>
   </button>
+
+  
 </header>
 
 <nav class="sidebar" [class.open]="menuOpen">
-  <a routerLink="/negocios-afiliados" routerLinkActive="active">Negocios afiliados</a>
-  <a routerLink="/medicamentos-disponibles" routerLinkActive="active">Medicamentos disponibles</a>
-  <a routerLink="/negocios-incluyentes" routerLinkActive="active">Negocios incluyentes</a>
-  <a routerLink="/bolsa-trabajo" routerLinkActive="active">Bolsa de trabajo</a>
-  <a routerLink="/se-mis-ojos" routerLinkActive="active">Se mis ojos</a>
-  <a routerLink="/contactanos" routerLinkActive="active">Contactanos</a>
-  <a routerLink="/servicio-social" routerLinkActive="active">Servicio social</a>
-  <a routerLink="/descarga-libro" routerLinkActive="active">Descarga de libro</a>
+  <!-- MENÚ NORMAL (para usuarios NO administradores) -->
+  <ng-container *ngIf="!isAdmin">
+    <a routerLink="/negocios-afiliados" routerLinkActive="active" (click)="menuOpen = false">
+      Negocios afiliados
+    </a>
+    <a routerLink="/medicamentos-disponibles" routerLinkActive="active" (click)="menuOpen = false">
+      Medicamentos disponibles
+    </a>
+    <a routerLink="/negocios-incluyentes" routerLinkActive="active" (click)="menuOpen = false">
+      Negocios incluyentes
+    </a>
+    <a routerLink="/bolsa-trabajo" routerLinkActive="active" (click)="menuOpen = false">
+      Bolsa de trabajo
+    </a>
+    <a routerLink="/se-mis-ojos" routerLinkActive="active" (click)="menuOpen = false">
+      Se mis ojos
+    </a>
+    <a routerLink="/contactanos" routerLinkActive="active" (click)="menuOpen = false">
+      Contactanos
+    </a>
+    <a routerLink="/servicio-social" routerLinkActive="active" (click)="menuOpen = false">
+      Servicio social
+    </a>
+    <a routerLink="/descarga-libro" routerLinkActive="active" (click)="menuOpen = false">
+      Descarga de libro
+    </a>
+    <a routerLink="/admin/login-admin" routerLinkActive="active" (click)="menuOpen = false">
+      Administrador
+    </a>
+  </ng-container>
+
+  <!-- MENÚ ADMINISTRADOR (solo visible cuando isAdmin es true) -->
+  <ng-container *ngIf="isAdmin">
+    <div class="admin-header">
+      <i class="bi bi-shield-lock"></i>
+      <span>Panel Admin</span>
+    </div>
+    <a routerLink="/admin/home-admin" routerLinkActive="active" (click)="menuOpen = false" routerLink="admin/medicamentos-admin">
+      <i class="bi bi-speedometer2"></i> Ver Medicamentos
+    </a>
+    <a routerLink="/admin/negocios" routerLinkActive="active" (click)="menuOpen = false" routerLink="admin/convenios-admin">
+      <i class="bi bi-shop"></i> Negocios
+    </a>
+    <a routerLink="/admin/medicamentos" routerLinkActive="active" (click)="menuOpen = false" routerLink="admin/editar-medicamentos-admin/:id">
+      <i class="bi bi-capsule"></i> Editar Medicamentos
+    </a>
+    <a routerLink="/admin/usuarios" routerLinkActive="active" (click)="menuOpen = false" routerLink="admin/editar-convenios-admin/:id">
+      <i class="bi bi-people"></i> Editar convenios
+    </a>
+    <a routerLink="/admin/reportes" routerLinkActive="active" (click)="menuOpen = false" routerLink="admin/bolsa-trabajo-admin">
+      <i class="bi bi-graph-up"></i> Bolsa de Trabajo
+    </a>
+    <div class="menu-divider"></div>
+    <a (click)="logout()" class="logout-link" (click)="menuOpen = false" routerLink="/home">
+      <i class="bi bi-box-arrow-left"></i> Cerrar sesión
+    </a>
+  </ng-container>
 </nav>
 
-<main class="content" (click)="closeDropdown()">
+<main class="content">
   <!-- Aquí se cargarán los componentes de cada ruta -->
   <router-outlet></router-outlet>
 </main>
