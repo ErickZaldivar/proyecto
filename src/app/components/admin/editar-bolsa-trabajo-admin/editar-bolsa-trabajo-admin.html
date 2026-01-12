@@ -1,1 +1,113 @@
-<p>editar-bolsa-trabajo-admin works!</p>
+<!-- editar-bolsa-trabajo-admin.component.html -->
+<section class="editar-trabajo-section" aria-labelledby="editar-trabajo-heading">
+  <div class="container-fluid">
+    
+    <!-- Header con título -->
+    <header class="editar-trabajo-header">
+      <h1 id="editar-trabajo-heading" class="editar-trabajo-title">Editar Trabajo</h1>
+    </header>
+
+    <!-- Contenedor principal -->
+    <div class="row justify-content-center mt-4">
+      <div class="col-12 col-md-10 col-lg-8">
+        
+        @if (cargando()) {
+          <!-- Mientras carga el trabajo -->
+          <div class="loading-state">
+            <div class="spinner"></div>
+            <p>Cargando trabajo...</p>
+          </div>
+        } @else {
+          <!-- Tarjeta azul con formulario -->
+          <div class="trabajo-card">
+            
+            <h2 class="trabajo-subtitle">Edita los datos del trabajo</h2>
+            
+            <form (ngSubmit)="onSubmit()" #trabajoForm="ngForm" class="trabajo-form">
+              
+              <!-- Nombre del trabajo -->
+              <div class="form-group">
+                <input 
+                  type="text" 
+                  id="nombre"
+                  name="nombre"
+                  [(ngModel)]="formulario.nombre"
+                  required
+                  class="form-control"
+                  placeholder="Nombre del puesto"
+                  aria-label="Nombre del puesto"
+                  aria-required="true"
+                />
+              </div>
+
+              <!-- Dirección -->
+              <div class="form-group">
+                <input 
+                  type="text" 
+                  id="direccion"
+                  name="direccion"
+                  [(ngModel)]="formulario.direccion"
+                  required
+                  class="form-control"
+                  placeholder="Dirección del trabajo"
+                  aria-label="Dirección del trabajo"
+                  aria-required="true"
+                />
+              </div>
+
+              <!-- Descripción -->
+              <div class="form-group">
+                <textarea 
+                  id="descripcion"
+                  name="descripcion"
+                  [(ngModel)]="formulario.descripcion"
+                  required
+                  class="form-control form-textarea"
+                  placeholder="Descripción del trabajo"
+                  aria-label="Descripción del trabajo"
+                  aria-required="true"
+                  rows="5"
+                ></textarea>
+              </div>
+
+              <!-- Botones de acción -->
+              <div class="form-actions">
+                <button 
+                  type="button"
+                  class="btn-eliminar"
+                  [disabled]="enviando()"
+                  aria-label="Eliminar trabajo"
+                  (click)="eliminarTrabajo($event)"
+                >
+                  Eliminar
+                </button>
+
+                <button 
+                  type="submit" 
+                  class="btn-guardar"
+                  [disabled]="!trabajoForm.valid || enviando()"
+                  aria-label="Guardar cambios del trabajo"
+                >
+                  {{ enviando() ? 'Guardando...' : 'Listo' }}
+                </button>
+              </div>
+
+            </form>
+
+          </div>
+        }
+
+      </div>
+    </div>
+
+    <!-- Texto oculto para SEO -->
+    <div class="visually-hidden">
+      <h2>Formulario de edición de trabajo</h2>
+      <p>Edita la información del trabajo incluyendo nombre del puesto, dirección y descripción del trabajo.</p>
+    </div>
+
+    <!-- Modal de mensaje de éxito -->
+    <app-mensaje-exito #modalExito></app-mensaje-exito>
+
+  </div>
+</section>

@@ -1,7 +1,9 @@
 import { Routes } from '@angular/router';
+import { AdminGuard } from './guards/admin.guard';
 
 export const routes: Routes = [
-  // ========== RUTAS DE USUARIO NORMAL ==========
+
+  // ========= RUTAS PÚBLICAS =========
   {
     path: '',
     redirectTo: 'home',
@@ -52,72 +54,80 @@ export const routes: Routes = [
     loadComponent: () => import('./components/mensaje-exito/mensaje-exito').then(m => m.MensajeExito)
   },
 
-  // ========== RUTAS DE ADMINISTRADOR ==========
+  // ========= RUTAS ADMIN =========
   {
     path: 'admin',
     children: [
       {
         path: '',
-        redirectTo: 'home-admin',
+        redirectTo: 'login-admin',
         pathMatch: 'full'
       },
       {
         path: 'login-admin',
         loadComponent: () => import('./components/admin/login-admin/login-admin').then(m => m.LoginAdmin)
       },
+
+      // Todas las rutas de admin protegidas
       {
         path: 'home-admin',
+        canActivate: [AdminGuard],
         loadComponent: () => import('./components/admin/home-admin/home-admin').then(m => m.HomeAdmin)
       },
-      
-
-      //RUTAS PARA SECCION DE MEDICAMENTOS
       {
         path: 'medicamentos-admin',
+        canActivate: [AdminGuard],
         loadComponent: () => import('./components/admin/medicamentos-admin/medicamentos-admin').then(m => m.MedicamentosAdmin)
       },
       {
         path: 'agregar-medicamentos-admin',
+        canActivate: [AdminGuard],
         loadComponent: () => import('./components/admin/agregar-medicamentos-admin/agregar-medicamentos-admin').then(m => m.AgregarMedicamentosAdmin)
       },
       {
-        path: 'editar-medicamentos-admin/:id',  // ← MUY IMPORTANTE el /:id
-        loadComponent: () => import('./components/admin/editar-medicamentos-admin/editar-medicamentos-admin')
-          .then(m => m.EditarMedicamentosAdmin)
+        path: 'editar-medicamentos-admin/:id',
+        canActivate: [AdminGuard],
+        loadComponent: () => import('./components/admin/editar-medicamentos-admin/editar-medicamentos-admin').then(m => m.EditarMedicamentosAdmin)
       },
-
-      // RUTAS PARA LA SECCION BOLSA DE TRABAJO
       {
         path: 'bolsa-trabajo-admin',
+        canActivate: [AdminGuard],
         loadComponent: () => import('./components/admin/bolsa-trabajo-admin/bolsa-trabajo-admin').then(m => m.BolsaTrabajoAdmin)
       },
       {
-        path: 'agregar-bolsa-trabajo-admin',
-        loadComponent: () => import('./components/admin/agregar-bolsa-trabajo-admin/agregar-bolsa-trabajo-admin').then(m => m.AgregarBolsaTrabajoAdmin)
-      },
-      {
-        path: 'editar-bolsa-trabajo-admin',
+        path: 'editar-bolsa-trabajo-admin/:id',
+        canActivate: [AdminGuard],
         loadComponent: () => import('./components/admin/editar-bolsa-trabajo-admin/editar-bolsa-trabajo-admin').then(m => m.EditarBolsaTrabajoAdmin)
       },
-
-      //RUTAS PARA LA SECCION DE CONVENIOS
       {
         path: 'convenios-admin',
+        canActivate: [AdminGuard],
         loadComponent: () => import('./components/admin/convenios-admin/convenios-admin').then(m => m.ConveniosAdmin)
       },
       {
         path: 'agregar-convenios-admin',
+        canActivate: [AdminGuard],
         loadComponent: () => import('./components/admin/agregar-convenios-admin/agregar-convenios-admin').then(m => m.AgregarConveniosAdmin)
       },
       {
-        path: 'editar-convenios-admin/:id',  // ← MUY IMPORTANTE el /:id
-        loadComponent: () => import('./components/admin/editar-convenios-admin/editar-convenios-admin')
-          .then(m => m.EditarConveniosAdmin)
+        path: 'voluntuario-admin/:id',
+        canActivate: [AdminGuard],
+        loadComponent: () => import('./components/admin/voluntuario-admin/voluntuario-admin').then(m => m.VoluntuarioAdmin)
       },
+      {
+        path: 'voluntuarios-admin',
+        canActivate: [AdminGuard],
+        loadComponent: () => import('./components/admin/voluntuarios-admin/voluntuarios-admin').then(m => m.VoluntariosAdmin)
+      },
+      {
+        path: 'editar-convenios-admin/:id',
+        canActivate: [AdminGuard],
+        loadComponent: () => import('./components/admin/editar-convenios-admin/editar-convenios-admin').then(m => m.EditarConveniosAdmin)
+      }
     ]
   },
 
-  // ========== RUTA 404 ==========
+  // ========= 404 =========
   {
     path: '**',
     redirectTo: 'home'

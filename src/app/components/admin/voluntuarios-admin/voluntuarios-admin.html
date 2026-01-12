@@ -1,0 +1,101 @@
+<p>voluntuarios-admin works!</p>
+<!-- voluntarios-admin.component.html -->
+<section class="voluntarios-admin-section" aria-labelledby="voluntarios-admin-heading">
+  <div class="container-fluid">
+    
+    <!-- Header con título -->
+    <header class="voluntarios-admin-header">
+      <h1 id="voluntarios-admin-heading" class="voluntarios-admin-title">Voluntarios Registrados</h1>
+    </header>
+
+    <!-- Contenedor principal -->
+    <div class="row justify-content-center mt-4">
+      <div class="col-12 col-md-10 col-lg-8">
+        
+        <!-- Barra de búsqueda -->
+        <div class="search-container">
+          <div class="search-input-wrapper">
+            <i class="bi bi-search search-icon" aria-hidden="true"></i>
+            <input 
+              type="text" 
+              class="search-input"
+              placeholder="Buscar voluntario"
+              [(ngModel)]="terminoBusqueda"
+              (input)="filtrarVoluntarios()"
+              aria-label="Buscar voluntario por nombre o apellido"
+            />
+          </div>
+        </div>
+
+        <!-- Lista de voluntarios -->
+        <div class="voluntarios-lista">
+          
+          @if (cargando()) {
+            <!-- Estado de carga -->
+            <div class="loading-state">
+              <div class="spinner"></div>
+              <p>Cargando voluntarios...</p>
+            </div>
+          }
+
+          @else if (voluntariosFiltrados().length === 0 && terminoBusqueda.length > 0) {
+            <!-- No hay resultados de búsqueda -->
+            <div class="empty-state">
+              <i class="bi bi-search" aria-hidden="true"></i>
+              <p>No se encontraron voluntarios con "{{ terminoBusqueda }}"</p>
+            </div>
+          }
+
+          @else if (voluntariosFiltrados().length === 0) {
+            <!-- No hay voluntarios -->
+            <div class="empty-state">
+              <i class="bi bi-inbox" aria-hidden="true"></i>
+              <p>No hay voluntarios registrados</p>
+              <button class="btn-empty-action" (click)="irAAgregar()">
+                Agregar el primero
+              </button>
+            </div>
+          }
+
+          @else {
+            <!-- Lista de voluntarios -->
+            @for (voluntario of voluntariosFiltrados(); track voluntario.id) {
+              <div class="voluntario-item">
+                <div class="voluntario-info">
+                  <h3 class="voluntario-nombre">
+                    {{ voluntario.nombre }} {{ voluntario.apellidoPaterno }} {{ voluntario.apellidoMaterno }}
+                  </h3>
+                  @if (voluntario.email) {
+                    <p class="voluntario-email">
+                      <i class="bi bi-envelope" aria-hidden="true"></i>
+                      {{ voluntario.email }}
+                    </p>
+                  }
+                  @if (voluntario.telefono) {
+                    <p class="voluntario-telefono">
+                      <i class="bi bi-telephone" aria-hidden="true"></i>
+                      {{ voluntario.telefono }}
+                    </p>
+                  }
+                  @if (voluntario.edad) {
+                    <p class="voluntario-edad">{{ voluntario.edad }} años</p>
+                  }
+                </div>
+              </div>
+            }
+          }
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Texto oculto para SEO -->
+    <div class="visually-hidden">
+      <h2>Gestión de voluntarios</h2>
+      <p>Panel de administración para gestionar los voluntarios registrados, 
+         incluyendo agregar, editar y buscar voluntarios.</p>
+    </div>
+
+  </div>
+</section>

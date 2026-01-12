@@ -4,12 +4,11 @@ import { BehaviorSubject, Observable } from 'rxjs';
 @Injectable({
   providedIn: 'root'
 })
-export class Auth {
+export class AuthService {  // ✅ Cambiar de Auth a AuthService
   private adminSubject = new BehaviorSubject<boolean>(false);
   admin$: Observable<boolean> = this.adminSubject.asObservable();
 
   constructor() {
-    // Cargar estado inicial desde localStorage al iniciar
     this.loadAdminState();
   }
 
@@ -33,9 +32,7 @@ export class Auth {
     localStorage.removeItem('admin');
   }
 
-  // Método para obtener el estado actual (opcional)
   getAdminState(): boolean {
     return this.isAdmin();
   }
 }
-

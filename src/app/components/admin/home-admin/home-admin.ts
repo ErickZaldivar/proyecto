@@ -12,20 +12,14 @@ import { RouterLink } from '@angular/router';
 export class HomeAdmin implements OnInit, OnDestroy {
 
   // Imágenes para el carrusel del admin (puedes usar diferentes imágenes)
-  images: string[] = [
-    'assets/admin/admin-dashboard(1).jpg',
-    'assets/admin/admin-dashboard(2).jpg',
-    'assets/admin/admin-dashboard(3).jpg',
-    'assets/admin/admin-dashboard(4).jpg'
-  ];
 
   // O si quieres usar las mismas imágenes que el home normal:
-  // images: string[] = [
-  //   'assets/si_se_puede_ac(1).jpg',
-  //   'assets/si_se_puede_ac(2).jpg',
-  //   'assets/si_se_puede_ac(3).jpg',
-  //   'assets/si_se_puede_ac(4).jpg'
-  // ];
+  images: string[] = [
+    'assets/si_se_puede_ac(1).jpg',
+    'assets/si_se_puede_ac(2).jpg',
+    'assets/si_se_puede_ac(3).jpg',
+    'assets/si_se_puede_ac(4).jpg'
+  ];
 
   currentImage: string = this.images[0];
   private index = 0;

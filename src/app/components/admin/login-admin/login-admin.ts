@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Auth } from '../../../services/auth';
+import { AuthService } from '../../../services/auth';  // ✅ Cambiar el import
 
 @Component({
   selector: 'app-login-admin',
@@ -20,11 +20,10 @@ export class LoginAdmin {
 
   constructor(
     private router: Router,
-    private auth: Auth
+    private authService: AuthService  // ✅ Cambiar aquí
   ) {}
 
   onLogin(): void {
-    // Validar campos
     if (!this.username.trim() || !this.password.trim()) {
       this.errorMessage = 'Por favor complete todos los campos';
       return;
@@ -33,7 +32,6 @@ export class LoginAdmin {
     this.isLoading = true;
     this.errorMessage = '';
 
-    // Simular llamada a API
     setTimeout(() => {
       const validUsers = [
         { username: 'admin.pharma', password: 'Secure2024!' },
@@ -46,10 +44,8 @@ export class LoginAdmin {
       );
 
       if (isValid) {
-        // 1. Establecer estado de administrador
-        this.auth.setAdmin(true);
+        this.authService.setAdmin(true);  // ✅ Cambiar aquí
         
-        // 2. Redirigir al dashboard de admin
         this.router.navigate(['/admin/home-admin'])
           .then(success => {
             if (success) {
@@ -75,7 +71,6 @@ export class LoginAdmin {
     this.showPassword = !this.showPassword;
   }
 
-  // Método para limpiar mensajes de error
   clearError(): void {
     this.errorMessage = '';
   }
